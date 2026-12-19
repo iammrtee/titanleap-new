@@ -50,7 +50,7 @@ function confirmText({ url }) {
 What happens next:
 1. Triumph goes through ${site} the way a new customer would: home page, signup and pricing.
 2. Within 24 hours you get a short email with the one step where you're losing the most customers, and what to change.
-3. If it's worth going deeper, we'll tell you how the full $297 audit works. No pressure either way.
+3. If it's worth going deeper, we'll tell you how the full $99 audit works. No pressure either way.
 
 Anything we should know first? Just reply to this email.
 
@@ -71,7 +71,7 @@ function confirmHtml({ url }) {
       <table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;color:#190D3E">
         <tr><td style="width:34px;vertical-align:top;padding:0 0 14px"><span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:#6B21E8;color:#fff;text-align:center;font-weight:700;font-size:13px;line-height:24px">1</span></td><td style="padding:0 0 14px">Triumph goes through ${site} the way a new customer would: home page, signup and pricing.</td></tr>
         <tr><td style="width:34px;vertical-align:top;padding:0 0 14px"><span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:#6B21E8;color:#fff;text-align:center;font-weight:700;font-size:13px;line-height:24px">2</span></td><td style="padding:0 0 14px">Within <b>24 hours</b> you get a short email with the one step where you're losing the most customers, and what to change.</td></tr>
-        <tr><td style="width:34px;vertical-align:top;padding:0 0 14px"><span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:#6B21E8;color:#fff;text-align:center;font-weight:700;font-size:13px;line-height:24px">3</span></td><td style="padding:0 0 14px">If it's worth going deeper, we'll tell you how the full $297 audit works. No pressure either way.</td></tr>
+        <tr><td style="width:34px;vertical-align:top;padding:0 0 14px"><span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:#6B21E8;color:#fff;text-align:center;font-weight:700;font-size:13px;line-height:24px">3</span></td><td style="padding:0 0 14px">If it's worth going deeper, we'll tell you how the full $99 audit works. No pressure either way.</td></tr>
       </table>
       <p style="margin:8px 0 0;padding:14px 16px;background:#FFF8DB;border-radius:10px;font-size:14px;line-height:1.5;color:#3A2A00">Anything we should know first, like a page you're unsure about? Just reply to this email.</p>
       <p style="margin:24px 0 26px;font-size:15px;color:#190D3E">Triumph<br><span style="color:#65598A">TitanLeap</span></p>
