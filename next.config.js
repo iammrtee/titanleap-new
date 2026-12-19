@@ -10,6 +10,10 @@ const nextConfig = {
         { source: '/', destination: '/home.html' },
         { source: '/sample-report', destination: '/sample-report.html' },
         { source: '/sample-report/', destination: '/sample-report.html' },
+        { source: '/leaks', destination: '/leaks.html' },
+        { source: '/leaks/', destination: '/leaks.html' },
+        { source: '/leaks/:slug([a-z0-9-]+)', destination: '/leaks/:slug/index.html' },
+        { source: '/leaks/:slug([a-z0-9-]+)/', destination: '/leaks/:slug/index.html' },
       ],
     }
   },
