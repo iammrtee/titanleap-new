@@ -6,7 +6,7 @@ const entrySteps = [
     key: 'audit',
     n: '1',
     name: 'Revenue Leak Audit',
-    price: '$297',
+    price: '$99',
     period: 'one-time',
     desc: 'Your funnel, traffic, and conversion gaps — three ranked leaks with dollar-range impact, delivered in 5 hours. The average leak we find costs $4k–$11k/mo.',
     cta: 'Get the audit →',
@@ -205,7 +205,7 @@ export default function Pricing({ onAudit }) {
         <div className="price-head">
           <div className="sec-tag reveal" style={{justifyContent:'center'}}>Pricing</div>
           <h2 className="price-h2 reveal">Find the leak. <em>Then fix it.</em></h2>
-          <p className="price-sub reveal">Every founder starts in the same place — a $297 audit that shows exactly where revenue is leaking. From there you choose how far you want us to take it. No lock-in. No contracts.</p>
+          <p className="price-sub reveal">Every founder starts in the same place — a $99 audit that shows exactly where revenue is leaking. From there you choose how far you want us to take it. No lock-in. No contracts.</p>
         </div>
 
         {/* Entry steps */}
