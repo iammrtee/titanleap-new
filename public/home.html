@@ -495,6 +495,7 @@ html{scroll-padding-top:84px}
   .gh .actions,.gh .pill b{display:none}
   .gh .h-copy{display:flex;flex-direction:column}
   .gh .pill{order:2;display:block;padding:0;margin:12px 0 0;border:0;background:none;font-size:16.5px;line-height:1.45}
+  .gh .pill{transition:opacity .5s}.gh.grown .pill{opacity:0}  /* the flowers grow up into this line */
   .gh h1{margin:0;max-width:none;font-size:clamp(34px,10.7vw,60px);min-height:4em}  /* four lines from the start, so nothing jumps when the font loads */
   .gh .branch{width:150vw;margin:-24vw 0 0 -30vw}
   .gh .glass{margin-top:-30vw;padding:16px 18px 20px;border-radius:24px}
@@ -1146,7 +1147,7 @@ var TL={
 
   var step=1,panes=[$('s1'),$('s2'),$('s3')],back=$('back'),run=0,data={};
   function show(n,focus){
-    step=n;panes.forEach(function(p,i){p.hidden=i!==n-1});
+    step=n;document.querySelector('.gh').classList.toggle('grown',n>1);panes.forEach(function(p,i){p.hidden=i!==n-1});
     $('bar').style.width=(n/3*100)+'%';$('count').textContent=n+'/3';back.disabled=n===1;
     if(focus){var h=panes[n-1].querySelector('h2');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});}
   }
