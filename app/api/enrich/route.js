@@ -1,10 +1,56 @@
+import { lookup } from 'node:dns/promises'
+import { isIP } from 'node:net'
+
+// The homepage lets anyone type a URL here, so only public websites may be opened:
+// no private, loopback or cloud-metadata addresses, including after a redirect.
+function isPrivate(ip) {
+  const v4 = ip.replace(/^::ffff:/i, '')
+  if (isIP(v4) === 4) {
+    const [a, b] = v4.split('.').map(Number)
+    return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && (b === 168 || b === 0)) || (a === 198 && (b === 18 || b === 19))
+  }
+  return !/^[23]/.test(ip) // only global unicast IPv6
+}
+async function assertPublic(raw) {
+  const u = new URL(raw)
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || (u.port && !['80', '443'].includes(u.port))) throw new Error('blocked')
+  const host = u.hostname.replace(/^\[|\]$/g, '')
+  const ips = isIP(host) ? [host] : (await lookup(host, { all: true })).map((x) => x.address)
+  if (!ips.length || ips.some(isPrivate)) throw new Error('blocked')
+}
+async function fetchPublic(raw, init) {
+  let url = raw
+  for (let hop = 0; hop < 6; hop++) {
+    await assertPublic(url)
+    const res = await fetch(url, { ...init, redirect: 'manual', cache: 'no-store' })
+    const next = res.status >= 300 && res.status < 400 && res.headers.get('location')
+    if (!next) return res
+    url = new URL(next, url).href
+  }
+  throw new Error('too many redirects')
+}
+async function readCapped(res, max = 3_000_000) {
+  const reader = res.body.getReader(), dec = new TextDecoder()
+  let out = '', n = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    n += value.length
+    out += dec.decode(value, { stream: true })
+    if (n > max) { await reader.cancel(); break }
+  }
+  return out
+}
+
 export async function POST(request) {
   try {
     let { url } = await request.json()
-    if (!url) return Response.json({ error: 'No URL provided' }, { status: 400 })
-    if (!url.startsWith('http')) url = 'https://' + url
+    if (!url || typeof url !== 'string') return Response.json({ error: 'No URL provided' }, { status: 400 })
+    url = url.trim()
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url
 
-    const res = await fetch(url, {
+    const res = await fetchPublic(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -12,7 +58,7 @@ export async function POST(request) {
       signal: AbortSignal.timeout(12000),
     })
     if (!res.ok) throw new Error('fetch failed')
-    const html = await res.text()
+    const html = await readCapped(res)
 
     const lower = html.toLowerCase()
     const bodyText = html.replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -45,6 +91,16 @@ export async function POST(request) {
     if (/snap\.licdn\.com|_linkedin_partner_id/i.test(html)) pixels.push('LinkedIn Insight')
     if (/hotjar\.com/i.test(html)) pixels.push('Hotjar')
     if (/analytics\.tiktok\.com|ttq\./i.test(html)) pixels.push('TikTok Pixel')
+    const others = [
+      [/plausible\.io\/js|data-domain=["'][^"']+["'][^>]*src=["'][^"']*\/js\/|window\.plausible|plausible\.init/i, 'Plausible'],
+      [/posthog/i, 'PostHog'], [/cdn\.segment\.com|analytics\.load\s*\(/i, 'Segment'], [/mixpanel/i, 'Mixpanel'],
+      [/amplitude\.com|amplitude\.getInstance/i, 'Amplitude'], [/clarity\.ms/i, 'Microsoft Clarity'],
+      [/\/_vercel\/insights/i, 'Vercel Analytics'], [/usefathom\.com/i, 'Fathom'], [/umami\.(is|js)|data-website-id=/i, 'Umami'],
+      [/js\.hs-scripts\.com|js\.hs-analytics\.net/i, 'HubSpot'], [/static\.cloudflareinsights\.com/i, 'Cloudflare Analytics'],
+      [/heapanalytics\.com|heap\.load/i, 'Heap'],
+    ]
+    const scripts = (html.match(/<script[\s\S]*?(?:<\/script>|>)/gi) || []).join('\n')
+    for (const [re, name] of others) if (re.test(scripts)) pixels.push(name)
 
     // — Socials (real vs dead) —
     const socialMap = { 'twitter.com': 'Twitter/X', 'x.com': 'Twitter/X', 'linkedin.com': 'LinkedIn', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'tiktok.com': 'TikTok' }

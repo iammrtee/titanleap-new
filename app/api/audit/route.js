@@ -110,13 +110,17 @@ function firstLookLead({ email, url, revenue, calc, scan, leaks }) {
     row('Company (from site)', esc(scan?.company || '—')),
     row('Requested', esc(when)),
   ].join('')}</table>`
+  // The form says which numbers are the visitor's own; the rest are our example.
+  const g = calc?.given
+  const ours = (k) => (g && !g[k] ? ' <span style="color:#B45309;font-weight:400">(our example, not theirs)</span>' : '')
+  const mixed = g && !(g.visitors && g.signup_rate && g.paid_rate && g.arpu)
   const numbers = calc ? `<table style="width:100%;border-collapse:collapse">${[
-    row('Visitors a month', num(calc.visitors)),
-    row('Sign up', pct(calc.signup_rate) + (signups ? ` <span style="color:#65598A;font-weight:400">(~${num(signups)} signups)</span>` : '')),
-    row('Become paying', pct(calc.paid_rate) + (paying ? ` <span style="color:#65598A;font-weight:400">(~${num(paying)} customers)</span>` : '')),
-    row('Revenue per customer', money(calc.arpu) + ' /mo'),
+    row('Visitors a month', num(calc.visitors) + ours('visitors')),
+    row('Sign up', pct(calc.signup_rate) + (signups ? ` <span style="color:#65598A;font-weight:400">(~${num(signups)} signups)</span>` : '') + ours('signup_rate')),
+    row('Become paying', pct(calc.paid_rate) + (paying ? ` <span style="color:#65598A;font-weight:400">(~${num(paying)} customers)</span>` : '') + ours('paid_rate')),
+    row('Revenue per customer', money(calc.arpu) + ' /mo' + ours('arpu')),
     row('Calculator says missing', `<span style="color:#B45309">${money(calc.est_leak)} /mo</span>`),
-  ].join('')}</table><p style="margin:6px 0 0;font-size:12px;color:#65598A">These are the slider values on the calculator when they sent the form. If they never touched it, they're our defaults.</p>` : '<p style="font-size:13px;color:#65598A;margin:0">No calculator numbers sent.</p>'
+  ].join('')}</table><p style="margin:6px 0 0;font-size:12px;color:#65598A">${!g ? "These are the slider values on the calculator when they sent the form. If they never touched it, they're our defaults." : mixed ? 'They entered some of these. The missing amount partly rests on our example, so ask before quoting it.' : 'They entered all of these themselves.'}</p>` : '<p style="font-size:13px;color:#65598A;margin:0">They didn\'t give any numbers. Ask for monthly visitors, signups and new customers.</p>'
   const scanBlock = scan ? `<table style="width:100%;border-collapse:collapse">${[
     row('Headline', esc(scan.tagline || '—')),
     row('Prices on page', scan.prices?.length ? esc(scan.prices.slice(0, 6).join(', ')) : '<span style="color:#DC2626">None visible</span>'),
@@ -137,7 +141,7 @@ function firstLookLead({ email, url, revenue, calc, scan, leaks }) {
   const text = [
     `NEW FREE FIRST LOOK: ${clean(url) || email}`, '',
     `Email: ${email}`, `Website: ${site || '-'}`, `Revenue: ${revenue || '-'}`, `Company: ${scan?.company || '-'}`, `Requested: ${when}`, '',
-    calc ? `Numbers: ${num(calc.visitors)} visitors/mo, ${pct(calc.signup_rate)} sign up, ${pct(calc.paid_rate)} pay, ${money(calc.arpu)}/customer. Calculator says ${money(calc.est_leak)}/mo missing.` : 'Numbers: none sent',
+    calc ? `Numbers: ${num(calc.visitors)} visitors/mo, ${pct(calc.signup_rate)} sign up, ${pct(calc.paid_rate)} pay, ${money(calc.arpu)}/customer. Calculator says ${money(calc.est_leak)}/mo missing.${mixed ? ` Our example, not theirs: ${[['visitors', 'visitors'], ['signup_rate', 'signup rate'], ['paid_rate', 'paid rate'], ['arpu', 'revenue per customer']].filter(([k]) => !g[k]).map(([, l]) => l).join(', ')}.` : ''}` : 'Numbers: they gave none',
     leaks?.length ? '\nScan found:\n' + leaks.map((l) => '- ' + l).join('\n') : '',
     '\nReply to this email to answer them directly.',
   ].join('\n')

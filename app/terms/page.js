@@ -14,7 +14,7 @@ export default function TermsPage() {
       <div className="policy-wrap">
         <div className="policy-pill">Legal</div>
         <h1>Terms of Service</h1>
-        <div className="policy-updated">Last updated: September 22, 2026 — Effective for all users of titanleap.co</div>
+        <div className="policy-updated">Last updated: December 23, 2026 — Effective for all users of titanleap.co</div>
 
         <div className="policy-lead">
           These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of titanleap.co and any audit, blueprint, or retainer service TitanLeap (&ldquo;TitanLeap,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; &ldquo;our&rdquo;) provides. By requesting an audit, purchasing a service, or engaging us as a retainer client, you agree to these Terms. If you don&apos;t agree, please don&apos;t use our services.
@@ -37,7 +37,8 @@ export default function TermsPage() {
         <h2><span className="num">04</span>Payments, pricing, and refunds</h2>
         <p>Payments are processed through third-party payment processors, including Gumroad and Stripe. Prices for one-time audits and deliverables are as listed on titanleap.co at the time of purchase; retainer pricing is set out in your service agreement.</p>
         <div className="policy-callout">
-          <p><strong>Refunds:</strong> because audits and blueprints involve real work delivered shortly after purchase, one-time purchases are generally non-refundable once the audit has been started. If something went wrong on our end, email us — we&apos;ll make it right on a case-by-case basis. Retainer refund terms, if any, are set out in your service agreement.</p>
+          <p><strong>Audit refunds:</strong> if your Customer Leak Audit doesn&apos;t show at least $99 a month in customers you can win back, reply to the email it came in and we&apos;ll refund the full price. You keep the report. This covers the fixes to your site. New marketing channels depend on how you run them, so we don&apos;t guarantee those.</p>
+          <p><strong>Other purchases:</strong> other one-time deliverables are generally non-refundable once we&apos;ve started the work. If something went wrong on our end, email us and we&apos;ll make it right. Retainer refund terms, if any, are set out in your service agreement.</p>
         </div>
 
         <h2><span className="num">05</span>AI-assisted work</h2>
